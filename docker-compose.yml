@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  log-server:
+    build: .
+    ports:
+      - "8083:8083"
+    command: ["java", "-cp", "/app/classes:/app/lib/*", "org.example.server.LogServerMicroservice"]
+    environment:
+      - SERVER_PORT=8083
+
+  log-collector:
+    build: .
+    ports:
+      - "8082:8082"
+      - "9999:9999/udp"
+    command: ["java", "-cp", "/app/classes:/app/lib/*", "org.example.collector.LogCollectorMicroservice"]
+    environment:
+      - SERVER_PORT=8082
+    depends_on:
+      - log-server
+
+  client-1:
+    build: .
+    ports:
+      - "8081:8081"
+    command: ["java", "-cp", "/app/classes:/app/lib/*", "org.example.client.ClientMicroservice", "8081"]
+    environment:
+      - SERVER_PORT=8081
+    depends_on:
+      - log-collector
+
+  client-2:
+    build: .
+    ports:
+      - "8084:8084"
+    command: ["java", "-cp", "/app/classes:/app/lib/*", "org.example.client.ClientMicroservice", "8084"]
+    environment:
+      - SERVER_PORT=8084
+    depends_on:
+      - log-collector

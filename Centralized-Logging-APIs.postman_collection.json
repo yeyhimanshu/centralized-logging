@@ -1,0 +1,222 @@
+{
+	"info": {
+		"name": "Centralized Logging System",
+		"description": "API collection for centralized logging microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Query All Logs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"]
+				}
+			}
+		},
+		{
+			"name": "Filter by Linux Login Service",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?service=linux_login",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "service",
+							"value": "linux_login"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Filter by Windows Logout Service",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?service=windows_logout",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "service",
+							"value": "windows_logout"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Filter by Error Level",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?level=ERROR",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "level",
+							"value": "ERROR"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Filter by Warning Level",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?level=WARN",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "level",
+							"value": "WARN"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Filter by Username",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?username=root",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "username",
+							"value": "root"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Filter Blacklisted Logs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?is.blacklisted=true",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "is.blacklisted",
+							"value": "true"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Combined Filters with Limit",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/logs?service=linux_login&level=WARN&limit=5",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["logs"],
+					"query": [
+						{
+							"key": "service",
+							"value": "linux_login"
+						},
+						{
+							"key": "level",
+							"value": "WARN"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Manual Log Ingestion",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp\": \"2025-01-27T10:30:00Z\",\n  \"event.category\": \"login.audit\",\n  \"event.source.type\": \"linux\",\n  \"username\": \"testuser\",\n  \"hostname\": \"server01\",\n  \"severity\": \"INFO\",\n  \"raw.message\": \"<86> server01 sudo: session opened for user testuser\",\n  \"is.blacklisted\": false\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8083/ingest",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["ingest"]
+				}
+			}
+		},
+		{
+			"name": "Log Server Metrics",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/metrics",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8083",
+					"path": ["metrics"]
+				}
+			}
+		},
+		{
+			"name": "Log Collector Metrics",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/metrics",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8082",
+					"path": ["metrics"]
+				}
+			}
+		}
+	]
+}
